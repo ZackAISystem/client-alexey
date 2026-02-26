@@ -1,0 +1,20 @@
+name  = "Alexey Andrienko"
+brand = "Alexey Andrienko"
+brand_html = "ALEXEY<br>ANDRIENKO"
+role  = "Senior Investment Advisor"
+
+phone_display = "+971 58 858 9528"
+phone_link    = "+971588589528"
+email         = "andrienko.dxb@gmail.com"
+whatsapp_link = "https://wa.me/971588589528"
+
+[social]
+instagram = "https://www.instagram.com/alexeyandrienko/"
+linkedin  = "https://www.linkedin.com/in/alexey-andrienko/"
+facebook  = "https://facebook.com"
+telegram  = "https://t.me/alexeyandrienko_bot"
+
+[footer]
+copyright  = "© Alexey Andrienko — All rights reserved"
+compliance = ""
+note       = ""

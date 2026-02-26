@@ -1,0 +1,50 @@
+<section class="projects-section" id="projects">
+  <div class="projects-wrap">
+    <div class="projects-inner">
+
+      <h2 class="projects-title">Investment Opportunities</h2>
+
+      <div class="projects-grid">
+
+        {{/* собрать массив проектов (карты в Hugo не гарантируют порядок) */}}
+        {{ $items := slice }}
+        {{ range $key, $p := site.Data.projects }}
+          {{ $items = $items | append (dict "key" $key "p" $p) }}
+        {{ end }}
+
+        {{/* сортируем по project_name */}}
+        {{ $items = sort $items "p.project_name" "asc" }}
+
+        {{ range $items }}
+          {{ $key := .key }}
+          {{ $p := .p }}
+
+          {{ $name := $p.project_name | default $key }}
+          {{ $img := $p.promo_image | default $p.hero_image | default "/images/placeholder.png" }}
+          {{ $url := (printf "/projects/%s/" $key) | relLangURL }}
+
+          {{/* Локация: берём первые 1–2 сегмента из map_address */}}
+          {{ $loc := "" }}
+          {{ with $p.map_address }}
+            {{ $parts := split . "," }}
+            {{ if ge (len $parts) 2 }}
+              {{ $loc = (printf "%s, %s" (trim (index $parts 0) " ") (trim (index $parts 1) " ")) }}
+            {{ else }}
+              {{ $loc = (trim (index $parts 0) " ") }}
+            {{ end }}
+          {{ end }}
+
+          <a href="{{ $url }}" class="project-card">
+            <img src="{{ $img }}" alt="{{ $name }}">
+            <div class="project-label">
+              {{ if $loc }}<span class="project-location">{{ $loc }}</span>{{ end }}
+              <span class="project-name">{{ $name }}</span>
+            </div>
+          </a>
+        {{ end }}
+
+      </div>
+
+    </div>
+  </div>
+</section>

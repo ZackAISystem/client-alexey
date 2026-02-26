@@ -1,0 +1,30 @@
+{{ $page := .page }}
+{{ $b := .block }}
+{{ $i := (or .scope_index 0) }}
+
+{{/* поддерживаем оба ключа: .project и .p */}}
+{{ $p := or .project .p }}
+
+{{ $scope := printf "zf-scope-header-%d" $i }}
+
+{{ partial "design_system/block_scope_vars.html" (dict
+  "block_name" "header"
+  "block_variant" (or $b.block_variant "header_default")
+  "applies_to" "all"
+  "scope_class" $scope
+) }}
+
+<header id="site-header" class="zf-header {{ $scope }}">
+  <div class="zf-container">
+    <div class="zf-header__inner">
+      <nav aria-label="Primary navigation">
+        <ul class="zf-nav">
+          <li><a href="#infrastructure">Infrastructure</a></li>
+          <li><a href="#apartments">Apartments</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contacts">Contacts</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
