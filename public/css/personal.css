@@ -458,20 +458,20 @@ body{
 .projects-wrap {
   max-width: 1440px;
   margin: 0 auto;
-  padding: 0 56px; /* ← это то, чего не хватало */
+  padding: 0 56px;
 }
 
 /* INNER — сам серый контейнер */
 .projects-inner {
   background: #f3f3f3;
   border-radius: 30px;
-  padding: 64px; /* компактнее и аккуратнее */
+  padding: 64px;
 }
 
 /* TITLE */
 .projects-title {
   margin: 0 0 40px;
-  font-family: "Montserrat",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   font-size: 50px;
   font-weight: 400;
   color: #111;
@@ -481,7 +481,7 @@ body{
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 28px; /* чуть компактнее */
+  gap: 28px;
 }
 
 /* CARD */
@@ -493,7 +493,10 @@ body{
   text-decoration: none;
   background: #ddd;
 
-  /* чтобы hover был мягкий и без "дёрганий" */
+  /* фиксируем одинаковый размер всех карточек */
+  aspect-ratio: 1.42 / 1;
+
+  /* чтобы hover был мягкий и без дёрганий */
   transform: translateY(0);
   transition: transform 0.28s ease;
 }
@@ -529,7 +532,7 @@ body{
 
 .project-name {
   display: block;
-  font-family: "Montserrat",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   font-size: 20px;
   font-weight: 400;
 }
@@ -555,6 +558,10 @@ body{
 
   .projects-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .project-card {
+    aspect-ratio: 1.42 / 1;
   }
 }
 
@@ -582,8 +589,11 @@ body{
     font-size: 40px;
     margin-bottom: 32px;
   }
-}
 
+  .project-card {
+    aspect-ratio: 1.42 / 1;
+  }
+}
 /* ===========================
    PERSONAL CONTACT — COMPACT
    =========================== */
